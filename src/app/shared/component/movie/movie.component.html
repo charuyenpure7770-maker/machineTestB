@@ -1,0 +1,130 @@
+
+<div class="container-fluid">
+  <h3 CLASS="P-4 bg-primary text-center">Movie CRUD</h3>
+  <div class="row mt-5">
+    
+  <div class="col-md-6 offset-3">
+    <div class="movieModel active mb-5">
+
+
+    <div class="card shadow">
+
+      <div class="card-header d-flex justify-content-between">
+        <h3 class="m-0 "><b>{{isInEditMode ? "Update Movie" : "Add Movie"}}</b></h3>
+        <i class="fa-solid fa-xmark fa-2x"></i>
+      </div>
+
+      <div class="card-body">
+
+        <label>Movie Name:</label>
+        <input type="text" class="form-control"
+          placeholder="Enter movie name" #movieName>
+
+        <label class="mt-2">Movie Image URL:</label>
+        <input type="text" class="form-control"
+          placeholder="Enter image URL" #url>
+
+        <div class="row">
+
+          <div class="col-6">
+            <label class="mt-2">Genre:</label>
+            <select class="form-control" #genre>
+              <option value="" selected disabled>Select Genre</option>
+              <option>Action</option>
+              <option>Drama</option>
+              <option>Comedy</option>
+              <option>Horror</option>
+              <option>Sci-Fi</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="mt-2">Description:</label>
+        <textarea class="form-control"
+          rows="3"
+          placeholder="Enter movie description" #description></textarea>
+
+        <label class="mt-2">Rating:</label>
+        <select class="form-control" #rating>
+          <option value="" selected disabled>Select Rating</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="9">9</option>
+          <option value="10">10</option>
+        </select>
+
+      </div>
+
+      <div class="card-footer d-flex justify-content-between">
+       <button
+       (click)="onAddMovie()"
+       class="w-100"
+        *ngIf="!isInEditMode"
+       mat-raised-button color="primary">
+        Add Movie
+       </button>
+        <button 
+        (click)="onUpdate()"
+        class="w-100"
+        *ngIf="isInEditMode"
+        mat-raised-button color="primary">
+       Update Movie
+       </button>
+
+      </div>
+
+    </div>
+
+
+</div>
+  </div>
+  </div>
+   <div class="row">
+    <div class="col-md-3 mb-4" *ngFor="let movie of movieArr">
+
+      <div class="card movieCard">
+
+        <div class="card-header d-flex justify-content-between">
+          <h3 class="m-0">{{movie.movieName}}</h3>
+
+          <h4 class="m-0">
+            <span class="badge" [ngClass]="{
+              'badge-success': movie.rating >=7,
+              'badge-warning': movie.rating >4 && movie.rating <=7,
+              'badge-danger': movie.rating <= 4
+            }">
+              {{movie.rating}}
+            </span>
+          </h4>
+        </div>
+
+        <div class="card-body">
+          <figure>
+            <img [src]='movie.imageUrl'  alt="movieImage">
+
+            <figcaption>
+                <strong >{{movie.genre}}</strong>
+              <h3>{{movie.movieName}}</h3>
+              <p class="m-0">{{movie.description}}</p>
+            </figcaption>
+          </figure>
+        </div>
+         <div class="card-footer d-flex justify-content-between">
+          <button
+         (click)="onEdit(movie)"
+           mat-mini-fab color="primary"><mat-icon>edit</mat-icon></button>
+          <button
+          (click)="onRemove(movie.id)"
+           mat-mini-fab color="warn"><mat-icon>delete</mat-icon></button>
+         </div>
+      </div>
+
+    </div>
+   </div>
+</div>

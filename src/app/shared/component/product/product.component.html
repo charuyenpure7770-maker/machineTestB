@@ -1,0 +1,83 @@
+<div class="container-fluid mt-5">
+    <h3 class="text-center p-2 bg-primary">Product CRUD</h3>
+    <div class="row">
+      <div class="col-md-6 offset-md-3">
+          <div class="card shadow mb-5 bg-alert alert-warning">
+                <div class="card-body">
+                    <div>
+                        <h3><b>{{isInEditMode ? 'Update Product' :'Add Product'}}</b></h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label for="title">Product Name*</label>
+                            <input type="text" class="form-control" #title>
+                        </div>
+                        <div class="form-group">
+                            <label for="content">Content*</label>
+                            <input type="text" class="form-control" #content>
+                        </div>
+                         <div class="form-group">
+                            <label for="image">Product Image*</label>
+                            <input type="text" class="form-control" #image>
+                        </div>
+                         <div class="form-group">
+                            <label for="price">Price*</label>
+                            <input type="number" class="form-control" #price>
+                        </div>
+                         <div class="form-group">
+                            <label for="price">Price*</label>
+                           <select class="form-control" #status>
+                            <option value=""selected disabled>select</option>
+                            <option value="pending">pending</option>
+                            <option value="Available">Available</option>
+                            <option value="OutOfStock">Out Of Stock</option>
+                           </select>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button
+                       (click)="onAddProduct()"
+                        *ngIf="!isInEditMode"
+                         mat-raised-button color="primary" class="w-100">Add Post</button>
+                        <button 
+                       (click)="onUodate()"
+                        *ngIf="isInEditMode"
+                        mat-raised-button color="warn" class="w-100">Update Post</button>
+                    </div>
+                </div>
+            </div>
+      </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3  mb-5" *ngFor="let product of productArr">
+             <div class="card shadow h-100">
+                <div class="card-header">
+                    <h3><b>{{product.productName}}</b></h3>
+                </div>
+                <div class="card-body">
+                    <figure>
+                        <img [src]="product.url" [alt]="product.productName">
+                        <figcaption>
+                          <p>{{product.content}}</p>
+                        </figcaption>
+                    </figure>
+                    <small class="text-alert alert-info p-1">Price :- {{product.price | currency :'INR'}}</small>
+                   <div class=""> <strong class="badge mt-2 p-2" [ngClass]="{
+                    'badge-success':product.status === 'Available',
+                    'badge-warning':product.status === 'pending',
+                    'badge-danger':product.status === 'Out of Stock'
+                    
+                   }">Status:- {{product.status}}</strong></div>
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <button
+                    (click)="onEdit(product)"
+                     mat-mini-fab color="primary"><mat-icon>edit</mat-icon></button>
+                    <button
+                    (click)="onRemove(product.id)"
+                    [disabled]="editId === product.id" mat-mini-fab color="warn"><mat-icon>delete</mat-icon></button>
+                </div>
+             </div>
+        </div>
+    </div>
+</div>
